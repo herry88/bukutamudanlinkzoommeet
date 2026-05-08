@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi daftar hadir peserta dan pembimbing LKS 2026">
+  <title>Daftar Hadir LKS 2026</title>
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --secondary: #000000;
+      --bg-gradient: linear-gradient(135deg, #ffffff 0%, #fff7ed 50%, #ffedd5 100%);
+      --glass-bg: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --text-color: #171717;
+      --text-muted: #737373;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.15), 0 8px 10px -6px rgba(249, 115, 22, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text-color);
+    }
+
+    .container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.6s ease-out;
+      transition: max-width 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      position: relative;
+      gap: 5px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Form */
+    form {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    form.active {
+      display: flex;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    input, select, textarea {
+      padding: 12px 16px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button[type="submit"] {
+      margin-top: 10px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+      filter: brightness(1.05);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    button[type="submit"]:disabled {
+      background: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Message */
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.1);
+      color: #15803d;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.1);
+      color: #b91c1c;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Table styles */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 15px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .view-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 25px;
+      margin-bottom: 8px;
+      color: var(--text-color);
+      border-left: 4px solid var(--primary);
+      padding-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>LKS 2026</h1>
+      <div class="subtitle">Daftar Hadir Peserta & Pembimbing</div>
+    </header>
+
+    <div class="tabs">
+      <button id="btn-peserta" class="tab-btn active" onclick="switchTab('peserta')">Peserta</button>
+      <button id="btn-pembimbing" class="tab-btn" onclick="switchTab('pembimbing')">Pembimbing</button>
+      <button id="btn-data" class="tab-btn" onclick="switchTab('data')">Lihat Data</button>
+    </div>
+
+    <!-- Form Peserta -->
+    <form id="form-peserta" class="active" onsubmit="handleSubmit(event, 'peserta')">
+      <div class="form-group">
+        <label for="p-nis">NIS</label>
+        <input type="text" id="p-nis" name="nis" placeholder="Masukkan NIS" required>
+      </div>
+      <div class="form-group">
+        <label for="p-nama">Nama Lengkap</label>
+        <input type="text" id="p-nama" name="nama" placeholder="Masukkan Nama Lengkap" required>
+      </div>
+      <div class="form-group">
+        <label for="p-kelas">Kelas</label>
+        <input type="text" id="p-kelas" name="kelas" placeholder="Masukkan Kelas (cth: XII RPL)" required>
+      </div>
+      <div class="form-group">
+        <label for="p-nowa">No. WhatsApp</label>
+        <input type="tel" id="p-nowa" name="nowa" placeholder="Masukkan No. WA (cth: 0812345678)" required>
+      </div>
+      <div class="form-group">
+        <label for="p-sekolah">Nama Sekolah</label>
+        <input type="text" id="p-sekolah" name="namasekolah" placeholder="Masukkan Nama Sekolah" required>
+      </div>
+      <div class="form-group">
+        <label for="p-ket">Keterangan</label>
+        <select id="p-ket" name="keterangan">
+          <option value="BELUM HADIR" selected>BELUM HADIR</option>
+          <option value="HADIR">HADIR</option>
+        </select>
+      </div>
+      
+      <button type="submit" id="submit-p">
+        <span class="spinner hidden" id="spin-p"></span>
+        <span id="text-p">Kirim Kehadiran</span>
+      </button>
+      <div id="msg-p" class="message"></div>
+    </form>
+
+    <!-- Form Pembimbing -->
+    <form id="form-pembimbing" onsubmit="handleSubmit(event, 'pembimbing')">
+      <div class="form-group">
+        <label for="b-nip">NIP</label>
+        <input type="text" id="b-nip" name="nip" placeholder="Masukkan NIP (jika ada)">
+      </div>
+      <div class="form-group">
+        <label for="b-nama">Nama Lengkap</label>
+        <input type="text" id="b-nama" name="nama" placeholder="Masukkan Nama Lengkap" required>
+      </div>
+      <div class="form-group">
+        <label for="b-sekolah">Nama Sekolah</label>
+        <input type="text" id="b-sekolah" name="namasekolah" placeholder="Masukkan Nama Sekolah" required>
+      </div>
+      <div class="form-group">
+        <label for="b-jabatan">Jabatan</label>
+        <input type="text" id="b-jabatan" name="jabatan" placeholder="Masukkan Jabatan" required>
+      </div>
+      <div class="form-group">
+        <label for="b-ket">Keterangan</label>
+        <select id="b-ket" name="keterangan">
+          <option value="BELUM HADIR" selected>BELUM HADIR</option>
+          <option value="HADIR">HADIR</option>
+        </select>
+      </div>
+      
+      <button type="submit" id="submit-b">
+        <span class="spinner hidden" id="spin-b"></span>
+        <span id="text-b">Kirim Kehadiran</span>
+      </button>
+      <div id="msg-b" class="message"></div>
+    </form>
+
+    <!-- View Data -->
+    <div id="view-data" class="hidden">
+      <div class="view-title">Data Peserta</div>
+      <div class="table-container">
+        <table id="table-peserta">
+          <thead>
+            <tr>
+              <th>NIS</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>No. WA</th>
+              <th>Sekolah</th>
+              <th>Ket</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-peserta"></tbody>
+        </table>
+      </div>
+      
+      <div class="view-title">Data Pembimbing</div>
+      <div class="table-container">
+        <table id="table-pembimbing">
+          <thead>
+            <tr>
+              <th>NIP</th>
+              <th>Nama</th>
+              <th>Sekolah</th>
+              <th>Jabatan</th>
+              <th>Ket</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-pembimbing"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(type) {
+      const btnPeserta = document.getElementById('btn-peserta');
+      const btnPembimbing = document.getElementById('btn-pembimbing');
+      const btnData = document.getElementById('btn-data');
+      const formPeserta = document.getElementById('form-peserta');
+      const formPembimbing = document.getElementById('form-pembimbing');
+      const viewData = document.getElementById('view-data');
+      const container = document.querySelector('.container');
+
+      // Reset state
+      btnPeserta.classList.remove('active');
+      btnPembimbing.classList.remove('active');
+      btnData.classList.remove('active');
+      formPeserta.classList.remove('active');
+      formPembimbing.classList.remove('active');
+      viewData.classList.add('hidden');
+      container.style.maxWidth = '500px';
+
+      if (type === 'peserta') {
+        btnPeserta.classList.add('active');
+        formPeserta.classList.add('active');
+      } else if (type === 'pembimbing') {
+        btnPembimbing.classList.add('active');
+        formPembimbing.classList.add('active');
+      } else if (type === 'data') {
+        btnData.classList.add('active');
+        viewData.classList.remove('hidden');
+        container.style.maxWidth = '900px'; // Lebarkan container untuk tabel
+        loadData();
+      }
+    }
+
+    function handleSubmit(event, type) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      
+      const submitBtn = document.getElementById(`submit-${type === 'peserta' ? 'p' : 'b'}`);
+      const spinner = document.getElementById(`spin-${type === 'peserta' ? 'p' : 'b'}`);
+      const btnText = document.getElementById(`text-${type === 'peserta' ? 'p' : 'b'}`);
+      const msgDiv = document.getElementById(`msg-${type === 'peserta' ? 'p' : 'b'}`);
+
+      // Reset state
+      msgDiv.className = 'message';
+      msgDiv.textContent = '';
+      submitBtn.disabled = true;
+      spinner.classList.remove('hidden');
+      btnText.textContent = 'Mengirim...';
+
+      // Call Google Apps Script
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((response) => {
+            submitBtn.disabled = false;
+            spinner.classList.add('hidden');
+            btnText.textContent = 'Kirim Kehadiran';
+            
+            if (response.success) {
+              msgDiv.className = 'message success';
+              msgDiv.innerHTML = 'Data berhasil disimpan.<br><br>Anda akan diarahkan ke Google Meet dalam 3 detik...<br><a href="https://meet.google.com/abc-defg-hij" target="_blank" style="display:inline-block; padding:10px 20px; background:var(--primary); color:white; border-radius:8px; text-decoration:none; margin-top:10px;">Gabung Google Meet Sekarang</a>';
+              form.reset();
+              
+              setTimeout(() => {
+                window.location.href = 'https://meet.google.com/abc-defg-hij';
+              }, 3000);
+            } else {
+              msgDiv.className = 'message error';
+              msgDiv.textContent = response.message;
+            }
+          })
+          .withFailureHandler((error) => {
+            submitBtn.disabled = false;
+            spinner.classList.add('hidden');
+            btnText.textContent = 'Kirim Kehadiran';
+            msgDiv.className = 'message error';
+            msgDiv.textContent = 'Terjadi kesalahan sistem: ' + error.message;
+          })
+          .submitData(type, data);
+      } else {
+        // Fallback untuk testing lokal
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          spinner.classList.add('hidden');
+          btnText.textContent = 'Kirim Kehadiran';
+          msgDiv.className = 'message success';
+          msgDiv.innerHTML = 'Mode Simulasi: Data berhasil disimpan.<br><br>Anda akan diarahkan ke Google Meet dalam 3 detik...<br><a href="https://meet.google.com/abc-defg-hij" target="_blank" style="display:inline-block; padding:10px 20px; background:var(--primary); color:white; border-radius:8px; text-decoration:none; margin-top:10px;">Gabung Google Meet Sekarang</a>';
+          form.reset();
+          
+          setTimeout(() => {
+            window.location.href = 'https://meet.google.com/abc-defg-hij';
+          }, 3000);
+          console.log('Submitted Data:', type, data);
+        }, 1500);
+      }
+    }
+
+    function loadData() {
+      const tbodyPeserta = document.getElementById('tbody-peserta');
+      const tbodyPembimbing = document.getElementById('tbody-pembimbing');
+      
+      tbodyPeserta.innerHTML = '<tr><td colspan="7" style="text-align:center;">Memuat data...</td></tr>';
+      tbodyPembimbing.innerHTML = '<tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr>';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((response) => {
+            if (response.success) {
+              renderTable(tbodyPeserta, response.data.peserta, 7);
+              renderTable(tbodyPembimbing, response.data.pembimbing, 6);
+            } else {
+              tbodyPeserta.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">${response.message}</td></tr>`;
+              tbodyPembimbing.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">${response.message}</td></tr>`;
+            }
+          })
+          .withFailureHandler((error) => {
+            tbodyPeserta.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">Kesalahan: ${error.message}</td></tr>`;
+            tbodyPembimbing.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Kesalahan: ${error.message}</td></tr>`;
+          })
+          .getData();
+      } else {
+        // Fallback simulasi
+        setTimeout(() => {
+          const dummyPeserta = [
+            ['12345', 'Budi Santoso', 'XII RPL', '0812345678', 'SMKN 2 Jakarta', 'HADIR', '2026-05-08 08:00:00'],
+            ['12346', 'Siti Rahma', 'XII TKJ', '0812345679', 'SMKN 2 Jakarta', 'BELUM HADIR', '2026-05-08 08:15:00']
+          ];
+          const dummyPembimbing = [
+            ['19800101', 'Pak Eko', 'SMKN 2 Jakarta', 'Guru Produktif', 'HADIR', '2026-05-08 07:45:00']
+          ];
+          
+          renderTable(tbodyPeserta, dummyPeserta, 7);
+          renderTable(tbodyPembimbing, dummyPembimbing, 6);
+        }, 1000);
+      }
+    }
+
+    function renderTable(tbody, data, colCount) {
+      if (!data || data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center; color:var(--text-muted);">Belum ada data.</td></tr>`;
+        return;
+      }
+      
+      let html = '';
+      data.forEach(row => {
+        html += '<tr>';
+        row.forEach(cell => {
+          html += `<td>${cell || '-'}</td>`;
+        });
+        html += '</tr>';
+      });
+      tbody.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
